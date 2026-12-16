@@ -1,3 +1,6 @@
+
+Code
+ · TXT
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -62,8 +65,8 @@ body.save *{transition:none!important;animation:none!important}
 .tg b{width:34px;height:34px;border-radius:50%;background:#8a96a933;display:grid;place-items:center;font-size:16px}.tg.on{background:var(--bl);color:#fff}.tg.on b{background:#ffffff3a}
 .brightness{margin:18px 0;padding:14px;background:var(--tg);border-radius:20px}.brightness label{display:flex;justify-content:space-between;font-size:12px;margin-bottom:10px}input[type=range]{width:100%;accent-color:var(--bl)}
 .qbottom{display:flex;justify-content:space-between;color:var(--mut);font-size:12px;margin-top:20px}
-.app-view{position:absolute;inset:0;z-index:12;background:var(--bg);color:var(--tx);transform:translateY(105%) scale(.96);opacity:0;transition:.38s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;padding-top:50px}
-.app-view.open{transform:none;opacity:1}.app-view.cam{--bg:#0b0d12;--tx:#fff;--card:#1a1d26;--mut:#9aa;--ln:#2a2e3a}
+.app-view{transform-origin:50% 60%;position:absolute;inset:0;z-index:12;background:var(--bg);color:var(--tx);transform:scale(.2);opacity:0;pointer-events:none;transition:.38s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;padding-top:50px}
+.app-view.open{transform:none;opacity:1;pointer-events:auto}.app-view.cam{--bg:#0b0d12;--tx:#fff;--card:#1a1d26;--mut:#9aa;--ln:#2a2e3a}
 .ah{display:flex;align-items:center;gap:12px;padding:8px 18px 10px}.ah b{font-size:24px;font-weight:600}.close{border:0;background:var(--card);color:var(--tx);width:36px;height:36px;border-radius:50%;font-size:16px;cursor:pointer;box-shadow:0 1px 4px #0002}
 .ab{flex:1;overflow:auto;padding:6px 18px 30px}
 .row{display:flex;align-items:center;gap:14px;padding:14px 14px;background:var(--card);border-radius:18px;margin-bottom:8px;cursor:pointer}.row>span:first-child{font-size:20px;width:30px;text-align:center}.row small{display:block;color:var(--mut);font-size:11px;margin-top:2px}.row>div{flex:1}
@@ -80,6 +83,15 @@ body.save *{transition:none!important;animation:none!important}
 .chip2{display:inline-block;padding:7px 12px;border-radius:20px;background:var(--card);font-size:12px;margin:0 0 8px 6px}.bt{border:0;background:var(--bl);color:#fff;border-radius:16px;padding:8px 14px;font:inherit;font-size:12px;cursor:pointer}.bt.g{background:#8a96a933;color:var(--tx)}
 .cd{font-size:48px;text-align:left;direction:ltr;padding:18px 8px;min-height:100px;font-weight:300;overflow:hidden}.ck{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;direction:ltr}.ck button{aspect-ratio:1.1}
 .toast{position:absolute;z-index:40;bottom:48px;left:50%;transform:translate(-50%,20px);background:#172235ee;color:#fff;padding:11px 16px;border-radius:30px;font-size:12px;opacity:0;transition:.25s;white-space:nowrap;pointer-events:none;backdrop-filter:blur(10px)}.toast.show{opacity:1;transform:translate(-50%,0)}
+ 
+.app-icon svg{width:56%;height:56%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.app-icon{color:#fff;border-radius:38%}.dock .app-icon{border-radius:38%}
+.quick{overflow-y:auto;touch-action:pan-y}.qhead{touch-action:none}
+.qt2 .tg:nth-child(n+7){display:none}.qt2.all .tg{display:flex}
+.tabs{display:flex;gap:8px;margin-bottom:14px}.tabs button{flex:1;border:0;border-radius:99px;padding:9px;font:inherit;font-size:12px;background:var(--tg);color:var(--tx);cursor:pointer}.tabs button.on{background:var(--bl);color:#fff}
+.nc{background:var(--card);border-radius:24px;padding:13px 15px;margin-bottom:8px;font-size:13px;cursor:pointer;animation:in .3s both}.nc header{display:flex;justify-content:space-between;gap:8px}.nc small{color:var(--mut)}.nc p{margin:4px 0 0}.nc .more{display:none;margin-top:10px;gap:8px}.nc.x .more{display:flex}
+@keyframes in{from{opacity:0;transform:translateY(-12px)}}
+.call{text-align:center;padding-top:60px}.call .av{margin:0 auto 14px;width:90px;height:90px;font-size:34px}
 @media(max-width:800px){body{padding:0;display:block}.shell{display:block}.intro{display:none}.phone{height:100dvh;min-height:0;width:100%;aspect-ratio:auto;max-width:none;border:0;border-radius:0;box-shadow:none}}
 </style>
 </head>
@@ -113,9 +125,9 @@ body.save *{transition:none!important;animation:none!important}
       </section>
       <section class="quick" id="quick">
         <div class="qhead"><strong id="qDate"></strong><button data-a="qclose">×</button></div>
-        <div class="qtoggles" id="qt"></div>
+        <div class="tabs"><button data-a="tab" data-v="n">الإشعارات</button><button data-a="tab" data-v="q" class="on">الإعدادات السريعة</button></div><div id="nl" hidden></div><div id="qs"><div class="qtoggles qt2" id="qt"></div><div class="tabs" style="margin:10px 0 0"><button data-a="more">عرض المزيد / أقل</button></div>
         <div class="brightness"><label><span>السطوع</span><span>☀</span></label><input class="br" type="range" min="10" max="100" value="78"></div>
-        <div class="qbottom"><span>إدارة الأجهزة</span><span>اسحب لأعلى للإغلاق</span><span>⋮</span></div>
+        <div class="brightness"><label><span>صوت الوسائط</span><span id="vv"></span></label><input class="vol" type="range" min="0" max="100" value="60"></div></div><div class="qbottom"><span>إدارة الأجهزة</span><span>اسحب لأعلى للإغلاق</span><span>⋮</span></div>
       </section>
       <section class="app-view" id="av"><div class="ah"><button class="close" data-a="close">→</button><b id="at"></b></div><div class="ab" id="ab"></div></section>
       <div class="toast" id="toast"></div>
@@ -125,12 +137,13 @@ body.save *{transition:none!important;animation:none!important}
 </div>
 <script>
 const $=id=>document.getElementById(id),scr=$('scr'),B=document.body;
-const st={dark:0,wifi:1,bt:1,dnd:0,air:0,save:0,flash:0,br:78};
-const L={dark:['الوضع الداكن','◐'],wifi:['Wi-Fi','⌁'],bt:['Bluetooth','ᛒ'],dnd:['عدم الإزعاج','◉'],air:['وضع الطيران','✈'],save:['توفير الطاقة','▣']};
-const APPS={gallery:['المعرض','▧','#d6f5e6,#69b991'],camera:['الكاميرا','📷','#ffe5a9,#f4a44c'],messages:['الرسائل','✉','#d6e9ff,#7ba6d7'],phone:['الهاتف','☎','#fff,#dbe5f1'],store:['Galaxy Store','▣','#fff,#d5dbe8'],files:['ملفاتي','📁','#fff3c4,#f2c14e'],web:['الإنترنت','🌐','#e7e0ff,#9a8bd5'],settings:['الإعدادات','⚙','#f6d9e8,#d88bb0'],calc:['الحاسبة','🧮','#ffd9c9,#ee7f5b'],notes:['الملاحظات','📝','#fff3b0,#f0c93b']};
+const st={dark:0,wifi:1,bt:1,dnd:0,air:0,save:0,flash:0,br:78,loc:1,rot:0,hot:0,mute:0,vol:60,wall:0};
+const L={dark:['الوضع الداكن','◐'],wifi:['Wi-Fi','⌁'],bt:['Bluetooth','ᛒ'],dnd:['عدم الإزعاج','◉'],air:['وضع الطيران','✈'],save:['توفير الطاقة','▣'],mute:['الوضع الصامت','🔇'],loc:['الموقع','⌖'],rot:['تدوير الشاشة','⟳'],hot:['نقطة الاتصال','◎']};
+const APPS={gallery:['المعرض','▧','#e8508f,#c22e7a'],camera:['الكاميرا','📷','#f4545c,#d93246'],messages:['الرسائل','✉','#3e91ff,#2468e0'],phone:['الهاتف','☎','#3fca70,#22a352'],store:['Galaxy Store','▣','#ff5f8f,#d9306c'],files:['ملفاتي','📁','#ffb338,#f08a12'],web:['الإنترنت','🌐','#7b74f0,#5146cf'],settings:['الإعدادات','⚙','#8793a8,#59667d'],calc:['الحاسبة','🧮','#35b56a,#1f8c4c'],notes:['الملاحظات','📝','#ff8a50,#ee5f2c']};
 let unlocked=0,appOpen=0,cur='',sub=0,page=0,num='',ex='',note='',ci=0,song=0,prog=0,play=0,tt;
 try{note=localStorage.getItem('ouw_note')||''}catch(e){}
-const ic=(k,d)=>`<button class="app" data-o="${k}"><span class="app-icon" style="background:linear-gradient(145deg,${APPS[k][2]})">${APPS[k][1]}</span>${d?'':APPS[k][0]}</button>`;
+const PATHS={'gallery': 'M4 17l5-6 4 4 3-3 4 5z M15 7h.01', 'camera': 'M4 8h4l2-3h4l2 3h4v11H4z M12 10a3 3 0 100 6 3 3 0 000-6', 'messages': 'M4 5h16v11H10l-5 4v-4H4z', 'phone': 'M6 3l3 5-2 2c2 4 3 5 7 7l2-2 5 3-2 3C10 22 2 12 3 5z', 'store': 'M5 8h14l-1 12H6z M9 9V6a3 3 0 016 0v3', 'files': 'M3 6h6l2 3h10v10H3z', 'web': 'M12 3a9 9 0 100 18 9 9 0 000-18 M3 12h18 M12 3c-5 5-5 13 0 18 5-5 5-13 0-18', 'settings': 'M12 8a4 4 0 100 8 4 4 0 000-8 M12 2v3 M12 19v3 M2 12h3 M19 12h3 M5 5l2 2 M17 17l2 2 M19 5l-2 2 M7 17l-2 2', 'calc': 'M7 8h4 M9 6v4 M14 8h4 M7 15l3 3 M10 15l-3 3 M14 16h4', 'notes': 'M6 4h12v16H6z M9 9h6 M9 13h6'};
+const ic=(k,d)=>`<button class="app" data-o="${k}"><span class="app-icon" style="background:linear-gradient(145deg,${APPS[k][2]})"><svg viewBox="0 0 24 24"><path d="${PATHS[k]}"/></svg></span>${d?'':APPS[k][0]}</button>`;
 const grid=a=>`<div class="app-grid">${a.map(k=>ic(k)).join('')}</div>`;
 const songs=[['Midnight Drive','Nova'],['صباح القاهرة','نغم'],['Blue Hour','Lumen']];
 function fcast(){const e=['☀️','⛅','☀️','🌤️','☀️'],t=[24,22,25,23,26];return [...Array(5)].map((_,i)=>{const d=new Date(Date.now()+i*864e5);return `<div><span>${d.toLocaleDateString('ar-EG',{weekday:'short'})}</span><span>${e[i]}</span><b>${t[i]}°</b></div>`}).join('')}
@@ -143,10 +156,10 @@ function clock(){const d=new Date(),t=d.toLocaleTimeString('ar-EG',{hour:'2-digi
 clock();setInterval(clock,10000);
 function status(){const q=$('quick').classList.contains('open');scr.classList.toggle('sd',!st.dark&&(q||(appOpen&&cur!='camera')))}
 function apply(){B.classList.toggle('dark',!!st.dark);B.classList.toggle('save',!!st.save);document.querySelectorAll('[data-k]').forEach(x=>x.classList.toggle('on',!!st[x.dataset.k]));
-$('sSig').style.display=st.air?'none':'';$('sNet').textContent=st.air?'✈':'5G';$('sWifi').style.display=st.wifi?'':'none';$('sX').textContent=(st.dnd?'🔕':'')+(st.flash?'🔦':'');
+$('sSig').style.display=st.air?'none':'';$('sNet').textContent=st.air?'✈':'5G';$('sWifi').style.display=st.wifi?'':'none';$('sX').textContent=(st.dnd?'🔕':'')+(st.flash?'🔦':'')+(st.mute?'🔇':'')+(st.bt?'ᛒ':'')+(st.loc?'⌖':'')+(st.hot?'◎':'');$('vv').textContent=(st.mute?0:st.vol)+'%';document.querySelectorAll('.vol').forEach(x=>x.value=st.vol);$('scr').querySelector('.wallpaper').style.filter=`hue-rotate(${st.wall}deg)`;
 scr.style.filter=`brightness(${((.4+.7*st.br/100)*(st.save?.85:1)).toFixed(2)})`;document.querySelectorAll('.br').forEach(x=>x.value=st.br);
 $('scFl').classList.toggle('on',!!st.flash);$('glow').classList.toggle('on',!!st.flash);document.querySelector('[data-c=dark]').classList.toggle('on',!!st.dark);status()}
-function set(k){st[k]=st[k]?0:1;if(k=='air'&&st.air){st.wifi=0;st.bt=0}apply();toast(L[k][0]+' '+(st[k]?'مفعّل':'متوقف'))}
+function set(k){st[k]=st[k]?0:1;if(k=='air'&&st.air){st.wifi=0;st.bt=0;st.hot=0}if((k=='wifi'||k=='bt')&&st[k])st.air=0;apply();toast(L[k][0]+' '+(st[k]?'مفعّل':'متوقف'))}
 function toast(m){const e=$('toast');e.textContent=m;e.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('show'),1700)}
 function unlock(){unlocked=1;$('lock').classList.add('hidden');$('home').classList.add('visible')}
 function relock(){unlocked=0;closeApp();closeQuick();setPage(0);$('lock').classList.remove('hidden');$('home').classList.remove('visible')}
@@ -159,13 +172,13 @@ const photos=[...Array(8)].map((_,i)=>({g:['#ffd1a1,#f48fb1','#a1c4fd,#c2e9fb','
 const chats=[{n:'أحمد',m:[['r','أين وصلت؟']]},{n:'ماما',m:[['r','لا تنسَ الغداء 🍲']]},{n:'سارة',m:[['r','شكراً جزيلاً!']]}];
 const reps=['تمام 👍','ماشي، شوية وأكلمك','هههه جميل','أكيد!','تمام جداً'];
 const R={
-phone(){body(`<div class="dn" id="dn">${num}</div><div class="keys">${[...'123456789*0#'].map(k=>`<button data-a="key" data-v="${k}">${k}</button>`).join('')}</div><div class="crow"><button class="callb" data-a="call">📞</button><button class="delb" data-a="del">⌫</button></div><p style="color:var(--mut);font-size:12px;margin:18px 0 6px">الأخيرة</p>${['0100 123 4567','0122 765 4321'].map(n=>`<div class="row" data-a="dial" data-v="${n.replace(/ /g,'')}"><span>↙</span><div>${n}</div></div>`).join('')}`)},
-messages(){sub=0;body(chats.map((c,i)=>`<div class="row" data-a="chat" data-i="${i}"><span class="av">${c.n[0]}</span><div><b>${c.n}</b><small>${c.m[c.m.length-1][1]}</small></div></div>`).join(''))},
-chat(){const c=chats[ci];$('at').textContent=c.n;body(`<div class="chat">${c.m.map(x=>`<div class="bub ${x[0]}">${x[1]}</div>`).join('')}</div><div class="inp"><input id="ci" placeholder="اكتب رسالة…" autocomplete="off"><button data-a="send">➤</button></div>`);$('ab').scrollTop=9e4},
+phone(){body(`<div class="tabs">${[['k','لوحة الاتصال'],['r','السجل'],['c','جهات الاتصال']].map(a=>`<button data-a="pt" data-v="${a[0]}" class="${pt==a[0]?'on':''}">${a[1]}</button>`).join('')}</div>${pt=='k'?`<div class="dn" id="dn">${num}</div><div class="keys">${[...'123456789*0#'].map(k=>`<button data-a="key" data-v="${k}">${k}</button>`).join('')}</div><div class="crow"><button class="callb" data-a="call">📞</button><button class="delb" data-a="del">⌫</button></div>`:(pt=='r'?log:chats.map(c=>c.n)).map(n=>`<div class="row" data-a="ring" data-v="${n}"><span class="av">${n[0]}</span><div>${n}<small>${pt=='r'?'مكالمة صادرة':'اضغط للاتصال'}</small></div></div>`).join('')}`)},
+messages(){sub=0;body(chats.map((c,i)=>`<div class="row" data-a="chat" data-i="${i}"><span class="av">${c.n[0]}</span><div><b>${c.n}</b><small>${esc(c.m[c.m.length-1][1])}</small></div></div>`).join(''))},
+chat(){const c=chats[ci];$('at').textContent=c.n;body(`<div class="chat">${c.m.map(x=>`<div class="bub ${x[0]}">${esc(x[1])}</div>`).join('')}</div><div class="inp"><input id="ci" placeholder="اكتب رسالة…" autocomplete="off"><button data-a="send">➤</button></div>`);$('ab').scrollTop=9e4},
 camera(){body(`<div class="vf"><div class="fl" id="fl"></div>🌇</div><button class="shut" data-a="shot"></button><p style="text-align:center;color:var(--mut);font-size:12px">${photos.length} صور في المعرض</p>`)},
 gallery(){sub=0;$('at').textContent='المعرض';body(`<div class="gal">${photos.map((p,i)=>`<div class="ph" data-a="photo" data-i="${i}" style="background:linear-gradient(145deg,${p.g})">${p.e}</div>`).join('')}</div>`)},
-photo(i){const p=photos[i];sub=1;body(`<div class="big" style="background:linear-gradient(145deg,${p.g})">${p.e}</div><div style="display:flex;gap:10px;margin-top:14px;justify-content:center"><button class="bt" data-a="like">${p.h?'♥ أعجبني':'♡ إعجاب'}</button><button class="bt g" data-a="share">مشاركة</button></div>`)},
-settings(){body(Object.keys(L).map(k=>`<div class="row" data-k="${k}"><span>${L[k][1]}</span><div>${L[k][0]}</div><i class="sw"></i></div>`).join('')+`<div class="row" style="display:block"><div style="margin-bottom:8px">السطوع</div><input class="br" type="range" min="10" max="100" value="${st.br}"></div><div class="row"><span>ℹ</span><div>حول الهاتف<small>One UI 7 Web · نسخة تجريبية</small></div></div>`);apply()},
+photo(i){const p=photos[i];sub=1;body(`<div class="big" style="background:linear-gradient(145deg,${p.g})">${p.e}</div><div style="display:flex;gap:10px;margin-top:14px;justify-content:center"><button class="bt" data-a="like">${p.h?'♥ أعجبني':'♡ إعجاب'}</button><button class="bt g" data-a="share">مشاركة</button><button class="bt g" data-a="step" data-v="-1">السابقة</button><button class="bt g" data-a="step" data-v="1">التالية</button></div>`)},
+settings(){body(Object.keys(L).map(k=>`<div class="row" data-k="${k}"><span>${L[k][1]}</span><div>${L[k][0]}</div><i class="sw"></i></div>`).join('')+`<div class="row" style="display:block"><div style="margin-bottom:8px">السطوع</div><input class="br" type="range" min="10" max="100" value="${st.br}"></div><div class="row" data-a="wall"><span>🖼</span><div>الخلفية<small>اضغط للتغيير</small></div></div><div class="row"><span>🔋</span><div>البطارية<small>76%</small></div></div><div class="row" data-a="notifs"><span>🔔</span><div>الإشعارات<small>${notes_.length} إشعار</small></div></div><div class="row" style="display:block">الصوت<input class="vol" type="range" value="${st.vol}"></div><div class="row"><span>ℹ</span><div>حول الهاتف<small>One UI 7 Web · نسخة تجريبية</small></div></div>`);apply()},
 web(){body(`<div class="inp"><input id="wq" placeholder="ابحث أو اكتب عنواناً" autocomplete="off"><button data-a="go">🔍</button></div><div id="wr" style="margin-top:16px"><div class="gal" style="grid-template-columns:repeat(4,1fr);text-align:center;font-size:11px">${[['📰','أخبار'],['▶️','فيديو'],['🗺️','خرائط'],['🎵','موسيقى']].map(a=>`<div data-a="fav" data-v="${a[1]}" style="cursor:pointer"><div class="ph" style="background:var(--card);margin-bottom:6px">${a[0]}</div>${a[1]}</div>`).join('')}</div></div>`)},
 files(){body([['📁','التنزيلات','24 ملف'],['🖼️','الصور','312 ملف'],['🎵','الموسيقى','86 ملف'],['📄','المستندات','41 ملف']].map(f=>`<div class="row" data-a="tf"><span>${f[0]}</span><div>${f[1]}<small>${f[2]}</small></div></div>`).join(''))},
 store(){body(['تطبيق الطقس','مشغّل الفيديو','محرر الصور'].map((n,i)=>`<div class="row"><span class="av">${n[0]}</span><div>${n}<small>مجاني</small></div><button class="bt" data-a="inst">تثبيت</button></div>`).join(''))},
@@ -176,7 +189,7 @@ close(){if(sub){sub=0;cur=='messages'||cur=='chat'?(cur='messages',$('at').textC
 qclose:closeQuick,
 key(t){num+=t.dataset.v;$('dn').textContent=num},del(){num=num.slice(0,-1);$('dn').textContent=num},call(){toast(num?'جارٍ الاتصال بـ '+num+'…':'أدخل رقماً أولاً')},dial(t){num=t.dataset.v;R.phone()},
 chat(t){ci=+t.dataset.i;cur='chat';sub=1;R.chat()},
-send(){const i=$('ci'),v=i.value.trim();if(!v)return;const c=chats[ci],me=ci;c.m.push(['s',v]);R.chat();$('ci').focus();setTimeout(()=>{c.m.push(['r',reps[Math.random()*reps.length|0]]);if(cur=='chat'&&ci==me)R.chat()},1100)},
+send(){const i=$('ci'),v=i.value.trim();if(!v)return;const c=chats[ci],me=ci;c.m.push(['s',v]);R.chat();$('ci').focus();setTimeout(()=>{const rp=reps[Math.random()*reps.length|0];c.m.push(['r',rp]);if(!(cur=='chat'&&ci==me)){notes_.unshift({a:'messages',n:'الرسائل',t:c.n,b:rp});drawN();if(!st.dnd)toast('رسالة من '+c.n)}if(cur=='chat'&&ci==me)R.chat()},1100)},
 shot(){$('fl').classList.remove('go');void $('fl').offsetWidth;$('fl').classList.add('go');photos.unshift({g:['#ffd1a1,#f48fb1','#a1c4fd,#c2e9fb','#84fab0,#8fd3f4'][Math.random()*3|0],e:['📸','🌇','🏙️','🌴'][Math.random()*4|0]});setTimeout(R.camera,350);toast('تم حفظ الصورة في المعرض')},
 photo(t){cur='gallery';R.photo(+t.dataset.i);$('ab').dataset.i=t.dataset.i},
 like(){const p=photos[+$('ab').dataset.i];p.h=!p.h;R.photo(+$('ab').dataset.i)},share(){toast('تمت المشاركة (تجريبي)')},
@@ -192,7 +205,7 @@ const a=e.target.closest('[data-a]');if(a&&H[a.dataset.a])return H[a.dataset.a](
 const m=e.target.closest('[data-m]');if(m){const x=m.dataset.m;if(x=='t')play=!play;else{song=(song+(x=='n'?1:2))%3;prog=0}musicUI()}},true);
 function musicUI(){const mt=document.querySelector('.music');mt.querySelector('.mt').textContent=songs[song][0];mt.querySelector('.ma').textContent=songs[song][1];$('mp').textContent=play?'⏸':'▶';mt.querySelector('.bar i').style.width=prog+'%'}
 setInterval(()=>{if(play){prog+=1.5;if(prog>=100){song=(song+1)%3;prog=0}musicUI()}},500);
-scr.addEventListener('input',e=>{const t=e.target;if(t.classList.contains('br')){st.br=+t.value;apply()}if(t.classList.contains('nt')){note=t.value;document.querySelectorAll('.nt').forEach(x=>{if(x!=t)x.value=note});try{localStorage.setItem('ouw_note',note)}catch(e){}}});
+scr.addEventListener('input',e=>{const t=e.target;if(t.classList.contains('vol')){st.vol=+t.value;st.mute=0;apply()}if(t.classList.contains('br')){st.br=+t.value;apply()}if(t.classList.contains('nt')){note=t.value;document.querySelectorAll('.nt').forEach(x=>{if(x!=t)x.value=note});try{localStorage.setItem('ouw_note',note)}catch(e){}}});
 scr.addEventListener('keydown',e=>{if(e.key!='Enter')return;if(e.target.id=='ci')H.send();if(e.target.id=='wq')H.go()});
 $('nav').addEventListener('click',()=>{if(!unlocked)unlock();else if($('quick').classList.contains('open'))closeQuick();else if(appOpen)closeApp();else setPage(0)});
 $('scCam').addEventListener('click',()=>{$('scCam').classList.add('pop');setTimeout(()=>openApp('camera'),180)});
@@ -200,7 +213,7 @@ $('scFl').addEventListener('click',()=>{st.flash=st.flash?0:1;$('scFl').classLis
 /* ===== السحب بالماوس واللمس ===== */
 let g=null;
 scr.addEventListener('pointerdown',e=>{if(e.button>0||scr.classList.contains('off'))return;sup=0;const r=scr.getBoundingClientRect(),y=e.clientY-r.top,q=$('quick').classList.contains('open');let m=null;
-if(q)m='qc';else if(y<50)m='qs';else if(!unlocked){if(!e.target.closest('.shortcut,.notif'))m='ul'}else if(y>r.height-36)m='nav';else if(!appOpen&&e.target.closest('#pages'))m='pg';
+if(q){if(e.target.closest('.qhead,.qbottom'))m='qc'}else if(y<50)m='qs';else if(!unlocked){if(!e.target.closest('.shortcut,.notif'))m='ul'}else if(y>r.height-36)m='nav';else if(!appOpen&&e.target.closest('#pages'))m='pg';
 if(m)g={m,x:e.clientX,y:e.clientY,H:r.height,pw:$('pages').clientWidth,dx:0,dy:0}});
 addEventListener('pointermove',e=>{if(!g)return;const dx=g.dx=e.clientX-g.x,dy=g.dy=e.clientY-g.y,q=$('quick'),l=$('lock'),t=$('track');
 if(Math.abs(dx)+Math.abs(dy)>8)sup=1;
@@ -219,7 +232,27 @@ addEventListener('pointerup',up);addEventListener('pointercancel',up);
 document.querySelector('.ctl').addEventListener('click',e=>{const c=e.target.dataset.c;if(!c)return;
 if(c=='dark')set('dark');else if(c=='pwr'){if(scr.classList.contains('off'))scr.classList.remove('off');else{relock();scr.classList.add('off')}}
 else{document.querySelector('.phone').style.setProperty('--ph',c+'px');[...e.currentTarget.children].forEach(b=>{if(+b.dataset.c)b.classList.toggle('on',b.dataset.c==c)})}});
+ 
+const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+let pt='k',log=['01001234567','01227654321'],notes_=[{a:'messages',n:'الرسائل',t:'أحمد',b:'أين وصلت؟'},{a:'messages',n:'الرسائل',t:'ماما',b:'لا تنسَ الغداء 🍲'},{a:'store',n:'Galaxy Store',t:'تحديثات متاحة',b:'3 تطبيقات جاهزة للتحديث'}];
+function drawN(){const g={};notes_.forEach((x,i)=>(g[x.a]=g[x.a]||[]).push([x,i]));
+$('nl').innerHTML=notes_.length?Object.values(g).map(a=>`<small>${a[0][0].n} (${a.length})</small>`+a.map(([x,i])=>`<div class="nc" data-a="exp" data-i="${i}"><header><b>${esc(x.t)}</b><small>الآن ⌄</small></header><p>${esc(x.b)}</p><div class="more"><button class="bt" data-a="nopen" data-i="${i}">فتح</button><button class="bt g" data-a="ndel" data-i="${i}">حذف</button></div></div>`).join('')).join('')+'<div class="tabs"><button data-a="nclear">مسح الكل</button></div>':'<p style="text-align:center;color:var(--mut)">لا توجد إشعارات</p>';
+const f=notes_[0],l=document.querySelector('.notif');l.style.display=f?'':'none';if(f){l.dataset.o=f.a;l.querySelector('div').innerHTML=`<b>${esc(f.t)}</b>${esc(f.b)}`}}
+function tab(v){$('nl').hidden=v!='n';$('qs').hidden=v!='q';document.querySelectorAll('[data-a=tab]').forEach(b=>b.classList.toggle('on',b.dataset.v==v))}
+function ring(n){log.unshift(n);cur='phone';sub=1;body(`<div class="call"><div class="av">☎</div><h2>${esc(n)}</h2><p id="cs">جارٍ الاتصال… (تجريبي)</p><button class="callb" style="background:#e5484d" data-a="end">✕</button></div>`)}
+function step(d){const i=(+$('ab').dataset.i+d+photos.length)%photos.length;$('ab').dataset.i=i;R.photo(i)}
+Object.assign(H,{tab:t=>tab(t.dataset.v),more:()=>$('qt').classList.toggle('all'),exp:t=>t.classList.toggle('x'),
+ndel:t=>{notes_.splice(+t.dataset.i,1);drawN()},nclear:()=>{notes_=[];drawN()},
+nopen:t=>{const x=notes_.splice(+t.dataset.i,1)[0];drawN();openApp(x.a)},
+notifs:()=>{closeApp();openQuick();tab('n')},wall:()=>{st.wall=(st.wall+60)%360;apply();toast('تم تغيير الخلفية')},
+pt:t=>{pt=t.dataset.v;R.phone()},ring:t=>ring(t.dataset.v),call:()=>num?ring(num):toast('أدخل رقماً أولاً'),
+end:()=>{sub=0;R.phone()},dial:t=>ring(t.dataset.v),step:t=>step(+t.dataset.v)});
+let sx=null;$('ab').addEventListener('pointerdown',e=>sx=e.target.closest('.big')?e.clientX:null);
+$('ab').addEventListener('pointerup',e=>{if(sx!==null&&Math.abs(e.clientX-sx)>50)step(e.clientX>sx?1:-1);sx=null});
+document.addEventListener('click',e=>{const o=e.target.closest('.app');if(!o)return;const a=o.getBoundingClientRect(),r=scr.getBoundingClientRect();$('av').style.transformOrigin=`${a.x+a.width/2-r.x}px ${a.y+a.height/2-r.y}px`},true);
+drawN();
 apply();
 </script>
 </body>
 </html>
+ 
